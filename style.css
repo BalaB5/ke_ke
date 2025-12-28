@@ -1,0 +1,333 @@
+/* 
+  Ke Ke – Healthy Fruits Mix 
+  Premium Stylesheet
+*/
+
+:root {
+  --primary-color: #d10056; /* Vibrant Strawberry Red */
+  --secondary-color: #6a994e; /* Fresh Green */
+  --accent-color: #ffb703; /* Golden Yellow */
+  --dark-bg: #1a0b2e; /* Deep Purple Background */
+  --light-text: #fefefe;
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --font-main: 'Poppins', sans-serif;
+  --transition-speed: 0.3s;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--font-main);
+}
+
+body {
+  background: var(--dark-bg);
+  color: var(--light-text);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* === HERO SECTION === */
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: url('banner.png') no-repeat center center/cover;
+  /* Parallax effect */
+  background-attachment: fixed; 
+}
+
+/* Dark overlay for text readability */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(26, 11, 46, 0.3), rgba(26, 11, 46, 0.9));
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  padding: 20px;
+  animation: fadeInDown 1s ease-out;
+}
+
+.hero-content h1 {
+  font-size: 4rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  margin-bottom: 0.5rem;
+  letter-spacing: 1px;
+}
+
+.hero-content p {
+  font-size: 1.5rem;
+  font-weight: 300;
+  margin-bottom: 0.5rem;
+  color: #e0e0e0;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.date {
+  display: inline-block;
+  font-size: 1rem;
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 5px 15px;
+  border-radius: 20px;
+  margin-bottom: 30px;
+  backdrop-filter: blur(5px);
+  border: 1px solid var(--glass-border);
+  color: var(--accent-color);
+}
+
+.btn-primary {
+  display: inline-block;
+  background: linear-gradient(45deg, var(--primary-color), #ff4d6d);
+  color: #fff;
+  padding: 15px 40px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+  box-shadow: 0 4px 15px rgba(209, 0, 86, 0.4);
+  margin-top: 10px;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(209, 0, 86, 0.6);
+}
+
+/* === SECTIONS GENERAL === */
+section {
+  padding: 100px 20px;
+  text-align: center;
+  position: relative;
+}
+
+section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  color: var(--accent-color);
+  position: relative;
+  display: inline-block;
+}
+
+section h2::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 3px;
+  background: var(--primary-color);
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+/* === ABOUT === */
+.about {
+  background: linear-gradient(to top, #240e44, var(--dark-bg));
+}
+
+.about p {
+  max-width: 800px;
+  margin: auto;
+  font-size: 1.1rem;
+  color: #ccc;
+}
+
+/* === PACKAGES === */
+.packages {
+  background: url('card_bg.png') repeat center/300px; 
+  /* Using the card_bg as a subtle patterned background for the section, 
+     but overlaid with a dark gradient so it's not too busy. */
+  position: relative;
+}
+
+.packages::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(26, 11, 46, 0.92); /* Heavy overlay */
+  z-index: 1;
+}
+
+.packages > * {
+  position: relative;
+  z-index: 2;
+}
+
+.package-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+  margin-top: 40px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 40px 30px;
+  transition: all 0.4s ease;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Subtle glow effect on hover */
+.card:hover {
+  transform: translateY(-10px) scale(1.02);
+  border-color: var(--accent-color);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+}
+
+.card h3 {
+  font-size: 1.8rem;
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+.card ul {
+  list-style: none;
+  margin-bottom: 30px;
+  text-align: left;
+  padding-left: 10px;
+}
+
+.card ul li {
+  margin-bottom: 10px;
+  padding-left: 25px;
+  position: relative;
+  color: #ddd;
+}
+
+.card ul li::before {
+  content: '✔';
+  position: absolute;
+  left: 0;
+  color: var(--secondary-color);
+  font-weight: bold;
+}
+
+.price {
+  font-size: 1.2rem;
+  color: var(--accent-color);
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 15px;
+  border-radius: 15px;
+}
+
+/* PREMIUM CARD HIGHLIGHT */
+.premium {
+  border: 2px solid var(--accent-color);
+  background: linear-gradient(145deg, rgba(255, 183, 3, 0.1), rgba(255, 255, 255, 0.05));
+  position: relative;
+}
+
+.premium::after {
+  content: 'Best Value';
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: var(--accent-color);
+  color: #000;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 50px;
+  text-transform: uppercase;
+}
+
+/* === CONTACT === */
+.contact {
+  background: linear-gradient(to bottom, #1a0b2e, #0f0518);
+  padding-bottom: 120px; /* Space for fab */
+}
+
+.contact p {
+  font-size: 1.2rem;
+  margin: 15px 0;
+  color: #ccc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* === WHATSAPP FAB === */
+.whatsapp-btn {
+  position: fixed;
+  right: 30px;
+  bottom: 30px;
+  background: linear-gradient(45deg, #25d366, #128c7e);
+  color: #fff;
+  padding: 15px 30px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 700;
+  box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+  transition: transform 0.3s, box-shadow 0.3s;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.whatsapp-btn::before {
+  content: '💬'; /* Simple icon */
+  font-size: 1.2rem;
+}
+
+.whatsapp-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 15px 35px rgba(37, 211, 102, 0.6);
+}
+
+/* === ANIMATIONS === */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === MOBILE RESPONSIVE === */
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
+  
+  .hero-content p {
+    font-size: 1.1rem;
+  }
+  
+  .package-grid {
+    grid-template-columns: 1fr;
+  }
+}
